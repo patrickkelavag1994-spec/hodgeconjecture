@@ -51,9 +51,9 @@ and the proved
 Every proposed subgoal should be checked against those exact types before
 doing finite or Lean work.
 
-## Current files: separate arithmetic experiment
+## Current files: arithmetic and reduction experiments
 
-The current Lean files formalize a useful but **unconnected** Fermat-sextic
+The arithmetic Lean files formalize a useful but **unconnected** Fermat-sextic
 arithmetic lemma:
 
 - `lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean` proves an explicit
@@ -61,11 +61,29 @@ arithmetic lemma:
 - `lean/HodgeConjecture/HodgeAnnihilatorClosure.lean` proves the resulting
   conditional additive-subgroup closure theorem.
 
-Neither file mentions `HSpace`, `SmoothProj`, `Chain`, `OffDiagonalTest`, or
-`SmallSupport`; neither is a reduction of `OMA.S_wp_hodge_conjecture.main`.
-Keep them as an arithmetic sandbox unless a checked theorem connects their
-hypotheses to the OMA target. They must not be presented as progress on the
-general statement.
+`lean/HodgeConjecture/FiniteSearchReduction.lean` now formalizes the
+finite-base-to-all-dimensions induction pattern: a complete Boolean audit up
+to a cutoff, together with a sound dimension-lowering decomposition and
+certificate-combination rule, implies certificates in every dimension. It
+defines Shioda's proposed cutoff `2 * (Nat.totient m - 1)` and checks its
+values for `m = 3, 4, 5, 6`. The theorem is deliberately conditional: no
+Fermat character enumerator, decomposition proof, or certificate checker has
+yet been connected to this interface.
+
+`lean/HodgeConjecture/OMAR2Reduction.lean` adds a separate conditional bridge
+for the OMA R2 support-lowering architecture. Its `R2System` keeps cycle
+dimension and support bound independent: H2 starts at support bound `2k`
+when `2k < d`, H3 lowers that bound one step at a time, and H1 handles the
+final step from `k+1` to `k`; `k=0` and `k=d` are boundary cases. The generic
+induction is kernel-checked, but H1/H2/H3 and the zero/top support results are
+assumptions. No adapter from the concrete
+`OMAStatements.S_wp_hodge_conjecture` types to `R2System` is supplied, so this
+is a reduction schema, not a proof of the conjecture.
+
+The arithmetic and finite-search modules remain unconnected to this OMA
+reduction. No Fermat character enumerator, decomposition proof, certificate
+checker, or theorem connecting such a search to the universal OMA target has
+been supplied.
 
 ## Lean setup
 

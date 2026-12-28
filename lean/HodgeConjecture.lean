@@ -2,3 +2,5 @@ module
 
 public import HodgeConjecture.HodgeAnnihilatorArithmetic
 public import HodgeConjecture.HodgeAnnihilatorClosure
+public import HodgeConjecture.FiniteSearchReduction
+public import HodgeConjecture.OMAR2Reduction
