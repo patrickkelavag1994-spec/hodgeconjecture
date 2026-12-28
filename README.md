@@ -55,12 +55,22 @@ gates.
 
 Keep each bridge separate so assumptions cannot be mistaken for results:
 
-- `lean/HodgeAnnihilatorArithmetic.lean`: standalone, Mathlib-free exact
-  Bezout arithmetic for the sextic multiplier. The repository pins Lean
-  4.35.0; from its root run `lean lean/HodgeAnnihilatorArithmetic.lean`.
+- `lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean`: standalone,
+  Mathlib-free exact Bezout arithmetic for the sextic multiplier. The
+  repository pins Lean 4.35.0; from its root run
+  `lake env lean lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean`.
   The current axiom audit reports only Lean's standard `propext` and
   `Quot.sound`. This is an arithmetic milestone, not a geometric theorem or
   an actual-cycle instantiation.
+- `lean/HodgeConjecture/HodgeAnnihilatorClosure.lean`: the next, abstract group-theoretic
+  step, proving that the determinant and annihilator images force an
+  additive subgroup to be all of the group. It imports Mathlib 4.35.0.
+  From the repository root, run `lake exe cache get` for precompiled
+  Mathlib artifacts, then `lake build`. If the Mathlib cache is unavailable,
+  `lake build` can compile the required imports from source. Its current
+  axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
+  This still assumes the determinant-residue and annihilator hypotheses; it
+  does not prove that they hold for actual geometric cycles.
 - `HodgeFermatBetti`: actual space, singular groups, integral presentation,
   Pham basis, and UCT comparison.
 - `HodgeFermatCycles`: actual cycle objects, cycle classes, orientations,
