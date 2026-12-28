@@ -55,6 +55,12 @@ gates.
 
 Keep each bridge separate so assumptions cannot be mistaken for results:
 
+- `lean/HodgeAnnihilatorArithmetic.lean`: standalone, Mathlib-free exact
+  Bezout arithmetic for the sextic multiplier. The repository pins Lean
+  4.35.0; from its root run `lean lean/HodgeAnnihilatorArithmetic.lean`.
+  The current axiom audit reports only Lean's standard `propext` and
+  `Quot.sound`. This is an arithmetic milestone, not a geometric theorem or
+  an actual-cycle instantiation.
 - `HodgeFermatBetti`: actual space, singular groups, integral presentation,
   Pham basis, and UCT comparison.
 - `HodgeFermatCycles`: actual cycle objects, cycle classes, orientations,
@@ -82,6 +88,12 @@ report substantial qualified topology and conditional arithmetic, while
 explicitly leaving the actual geometric identification and full theorem
 outstanding. Treat their counts as dated, source-bound snapshots, not as a
 proof of this repository's target.
+
+The standalone arithmetic module re-derives a small part of the strategy
+documented in the WST lab's
+[`HodgePrimeAnnihilatorArithmetic.lean`](https://github.com/theblobinc/Witness-State-Theory/blob/main/labs/wst-hodge-lab/lean/HodgePrimeAnnihilatorArithmetic.lean).
+It is intentionally independent of that repository and has no Mathlib
+dependency.
 
 The LeftToSolve agent brief and the two `rationalhodge` links could not be
 retrieved in the current session. Reconcile those sources before claiming
