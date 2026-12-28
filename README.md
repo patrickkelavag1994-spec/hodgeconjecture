@@ -30,9 +30,9 @@ Fermat-sextic-only integral statement.
 
 The supplied 2026-12-28 16:37 UTC OMA snapshot lists `R3.H1` and `R2.H2`
 as proved, with `R1.H1`, `R1.H2`, `R1.H3`, `R2.H1`, `R2.H3`, and `R3.H2`
-still open. The statement source also contains inline boundary-case
-arguments for `k = 0` and `k = d`. These statuses are a snapshot; check the
-live OMA desk before treating them as current.
+still open. The R1 reduction source contains inline boundary-case arguments
+for `k = 0` and `k = d`. These statuses are a snapshot; check the live OMA
+desk before treating them as current.
 
 In particular, the remaining work is **not reduced to finite searches**.
 `R3.H2` asks for a general representation of rational cocycles by finitely
