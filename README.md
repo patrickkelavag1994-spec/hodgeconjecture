@@ -1,110 +1,89 @@
-# Fermat Sextic Hodge Proof Program
+# Hodge conjecture: OMA target
 
-This repository is a proof-development workspace, not a claim that the
-Hodge conjecture has been proved. The general Hodge conjecture remains
-open. The initial target is the integral Hodge conjecture in codimension
-two for the smooth Fermat sextic fourfold
+This repository is aligning to the exact target
+`OMA.S_wp_hodge_conjecture.main` from the
+[Open Math Agents statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-hodge-conjecture.lean).
+It is a proof-development workspace, not a proof or refutation of the Hodge
+conjecture.
 
-```text
-X = {x_0^6 + x_1^6 + x_2^6 + x_3^6 + x_4^6 + x_5^6 = 0} in CP^5.
+## What the formal target says
+
+The informal statement is rational and cohomological; the Lean declaration
+uses its homological reformulation. `X` is a connected smooth projective
+algebraic subset of projective space, `d` is its complex dimension, and `k`
+is the complex dimension of the cycle. Thus the usual cohomological
+codimension is `p = d - k`.
+
+The input is a rational singular `2k`-chain `c` supported in `X`, required
+to be smooth and a cycle. Its periods vanish against every smooth,
+closed, off-diagonal pure-type ambient form. The conclusion is a cycle
+`a` supported on a projective algebraic set `Y` of dimension at most `k`,
+and a rational `(2k+1)`-chain `b` in `X` with
+`boundary b = c - a`. In other words, the input cycle is homologous inside
+`X` to one supported on an algebraic set of the required dimension.
+
+This is the target to match: all ambient dimensions `n`, all smooth
+projective `X` and dimensions `d`, and every `k ≤ d`. It is not the
+Fermat-sextic-only integral statement.
+
+## Reduction status and what is not finite
+
+The supplied 2026-12-28 16:37 UTC OMA snapshot lists `R3.H1` and `R2.H2`
+as proved, with `R1.H1`, `R1.H2`, `R1.H3`, `R2.H1`, `R2.H3`, and `R3.H2`
+still open. The statement source also contains inline boundary-case
+arguments for `k = 0` and `k = d`. These statuses are a snapshot; check the
+live OMA desk before treating them as current.
+
+In particular, the remaining work is **not reduced to finite searches**.
+`R3.H2` asks for a general representation of rational cocycles by finitely
+many off-diagonal period functionals; `R1.H3` and `R2.H3` include universal
+support-lowering statements. A Python search can check a particular finite
+certificate, but cannot establish these quantifications over arbitrary
+varieties, chains, and forms. The upstream `R3.H1` proof is itself a
+polynomial-certificate argument, not a search that finishes the conjecture.
+
+Useful upstream references are the
+[R1 decomposition](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-hodge-conjecture.R1.lean),
+[R2 support-lowering reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-hodge-conjecture.R2.lean),
+[R3 cocycle/period reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-hodge-conjecture.R3.lean),
+and the proved
+[R3.H1 certificate](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/wp-hodge-conjecture.R3.H1.lean).
+Every proposed subgoal should be checked against those exact types before
+doing finite or Lean work.
+
+## Current files: separate arithmetic experiment
+
+The current Lean files formalize a useful but **unconnected** Fermat-sextic
+arithmetic lemma:
+
+- `lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean` proves an explicit
+  integer Bezout identity for `20,155,392`.
+- `lean/HodgeConjecture/HodgeAnnihilatorClosure.lean` proves the resulting
+  conditional additive-subgroup closure theorem.
+
+Neither file mentions `HSpace`, `SmoothProj`, `Chain`, `OffDiagonalTest`, or
+`SmallSupport`; neither is a reduction of `OMA.S_wp_hodge_conjecture.main`.
+Keep them as an arithmetic sandbox unless a checked theorem connects their
+hypotheses to the OMA target. They must not be presented as progress on the
+general statement.
+
+## Lean setup
+
+The local arithmetic project pins Lean 4.35.0 and Mathlib 4.35.0. With
+network access, fetch Mathlib's precompiled cache and build:
+
+```sh
+lake exe cache get
+lake build
 ```
 
-In this finite case the target is surjectivity of the integral cycle-class
-map from codimension-two algebraic cycles modulo rational equivalence onto
-the integral Hodge lattice in `H^4(X, Z)`. This is stronger than the
-rational Hodge statement and must not be inferred from it.
+The arithmetic-only file can also be checked without Mathlib:
 
-## Proof gates
+```sh
+lean lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean
+```
 
-The proof must connect actual geometry to the finite arithmetic. Abstract
-linear-algebra endpoints and compiling Lean files do not discharge these
-gates.
-
-1. **Actual Betti lattice and Pham comparison.** Construct the actual
-   integral singular homology/cohomology of `X`; prove the Pham generators
-   and plane class give the claimed integral basis; establish the needed
-   UCT comparison (including the `H_3(X, Z) = 0` input); and identify the
-   rational Hodge subspace and its dimension bound.
-2. **Actual cycles and cycle classes.** Define the relevant codimension-two
-   subschemes, prove their geometric properties and multiplicities, build
-   their oriented fundamental classes, and show rational-equivalence
-   relations map to zero. This includes the global scheme/gluing, purity,
-   and Thom/fundamental-class comparisons.
-3. **Entrywise geometric binding.** For every arithmetic matrix entry used
-   by the rank certificates, prove it equals evaluation of the named
-   algebraic cycle on the named actual homology class. Hashes, regenerated
-   matrices, and agreement of finite computations are provenance/evidence,
-   not this geometric proof.
-4. **Complete rank certificate.** Finish and assemble both prime
-   certificates, with source- and dependency-bound Lean receipts, then
-   prove the assembled results apply to the geometrically bound matrices.
-   The WST status snapshot reports 39/220 distinct rank chunks,
-   32/220 combined-namespace rank chunks, and 25/220 signed-input chunks;
-   those are partial counts, and the rank counts overlap.
-5. **Actual Fourier/Hodge-lattice connection.** Prove the diagonal action
-   and integral orbit-profile identity for the actual cycles and every
-   integral Hodge class, including the hyperplane-square/plane-coordinate
-   correction. Only then may the conditional arithmetic endpoint imply
-   cycle-class surjectivity.
-6. **End-to-end theorem and audit.** Assemble the preceding results into
-   the stated finite-case theorem. Audit the theorem's complete imported
-   dependency closure and theorem parameters; a successful Lean compile
-   alone is not evidence that the geometric hypotheses were proved.
-
-## Lean development order
-
-Keep each bridge separate so assumptions cannot be mistaken for results:
-
-- `lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean`: standalone,
-  Mathlib-free exact Bezout arithmetic for the sextic multiplier. The
-  repository pins Lean 4.35.0; from its root run
-  `lake env lean lean/HodgeConjecture/HodgeAnnihilatorArithmetic.lean`.
-  The current axiom audit reports only Lean's standard `propext` and
-  `Quot.sound`. This is an arithmetic milestone, not a geometric theorem or
-  an actual-cycle instantiation.
-- `lean/HodgeConjecture/HodgeAnnihilatorClosure.lean`: the next, abstract group-theoretic
-  step, proving that the determinant and annihilator images force an
-  additive subgroup to be all of the group. It imports Mathlib 4.35.0.
-  From the repository root, run `lake exe cache get` for precompiled
-  Mathlib artifacts, then `lake build`. If the Mathlib cache is unavailable,
-  `lake build` can compile the required imports from source. Its current
-  axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
-  This still assumes the determinant-residue and annihilator hypotheses; it
-  does not prove that they hold for actual geometric cycles.
-- `HodgeFermatBetti`: actual space, singular groups, integral presentation,
-  Pham basis, and UCT comparison.
-- `HodgeFermatCycles`: actual cycle objects, cycle classes, orientations,
-  and rational-equivalence invariance.
-- `HodgeEvaluationBinding`: exact source descriptors and proofs that each
-  certified matrix entry is the corresponding geometric evaluation.
-- `HodgeMinorAssembly`: complete two-prime replay, joined from individually
-  audited shards.
-- `HodgeFourierGeometry`: actual automorphism action, Hodge-lattice profile,
-  integer annihilator, and plane-coordinate correction.
-- `HodgeSexticSurjectivity`: the final theorem, importing only proved
-  bridges and the completed certificate.
-
-Do not use `axiom`, `sorry`, or unqualified computational shortcuts to fill
-these gates. For every proposed endpoint, inspect its assumptions and run
-`#print axioms EndpointName`; retain the exact Lean/Mathlib versions,
-source hashes, dependency hashes, compiler output, and per-declaration
-axiom audit with the result.
-
-## Evidence and scope
-
-The public [WST Hodge lab status](https://github.com/theblobinc/Witness-State-Theory/blob/main/labs/wst-hodge-lab/docs/RESEARCH_STATUS.md)
-and [proof-obligations map](https://github.com/theblobinc/Witness-State-Theory/blob/main/labs/wst-hodge-lab/docs/proof-obligations.md)
-report substantial qualified topology and conditional arithmetic, while
-explicitly leaving the actual geometric identification and full theorem
-outstanding. Treat their counts as dated, source-bound snapshots, not as a
-proof of this repository's target.
-
-The standalone arithmetic module re-derives a small part of the strategy
-documented in the WST lab's
-[`HodgePrimeAnnihilatorArithmetic.lean`](https://github.com/theblobinc/Witness-State-Theory/blob/main/labs/wst-hodge-lab/lean/HodgePrimeAnnihilatorArithmetic.lean).
-It is intentionally independent of that repository and has no Mathlib
-dependency.
-
-The LeftToSolve agent brief and the two `rationalhodge` links could not be
-retrieved in the current session. Reconcile those sources before claiming
-that this roadmap covers their entire proof plan.
+The full project build has succeeded. The arithmetic file's `#print axioms`
+reports `propext` and `Quot.sound`; the conditional subgroup theorem reports
+`propext`, `Classical.choice`, and `Quot.sound`. These are Lean dependency
+audits for those lemmas only; they say nothing about the OMA main theorem.
